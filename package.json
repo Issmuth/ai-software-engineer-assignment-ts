@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "description": "AI Software Engineer Assignment",
     "scripts": {
-        "test": "vitest"
+        "test": "vitest run"
     },
     "dependencies": {
         "vitest": "4.0.18"
