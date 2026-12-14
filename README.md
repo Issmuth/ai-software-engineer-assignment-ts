@@ -1,14 +1,19 @@
-# AI Experts Assignment (JS/TS)
+# OAuth2 token refresh fix (TypeScript)
 
-## Testing Locally
-To run the tests locally:
-1. Install dependencies by running ```npm install```
-2. Run the test using ```npm test```
+The TypeScript version of a take-home debugging task. The HTTP client in `src/httpClient.ts` accepts a token as an `OAuth2Token`, a plain object or nothing, but it only refreshed missing or expired `OAuth2Token` instances. A plain object token was never refreshed, so requests went out with stale credentials.
 
+I changed the check so any token that isn't a valid `OAuth2Token` gets refreshed. The full write-up is in [EXPLANATION.md](EXPLANATION.md).
 
-## Testing with Docker
-To build and run with docker:
-1. run ```docker build -t test-token .```
-2. run ```docker run test-token```
+## Run the tests
 
-the first command will build a docker image with an identifier, while the second runs it. The test should run and display the output from there automatically.
+```bash
+npm install
+npm test
+```
+
+Or with Docker:
+
+```bash
+docker build -t token-fix-ts .
+docker run --rm token-fix-ts
+```
